@@ -81,11 +81,13 @@ class Configuration(unittest.TestCase):
         cases = {"ls3-light-wgc0m3": {1: row, 2: row, 3: row},
                  "ls4-light-wgc0m3": {2: row}, "ls3-full-wgc0m3": {2: row},
                  "takeover3-light-q1g1": {1: row},
-                 "takeover3-light-q0g0": {2: dict(row, latency=24, coverage=100),
+                 "takeover3-light-q0g0": {2: dict(row, latency=24, p95=38, coverage=100),
                                           3: dict(row, latency=None, coverage=0)}}
         first, second = latency.standalone_pairs(cases)
         self.assertEqual((first["round"], first["latency"], first["ls_coverage"], first["addon_coverage"]),
-                         (2, 9, 95, 100))
+                         (2, -9, 95, 100))
+        self.assertEqual(first["p95"], 3)
+        self.assertEqual(first["median"], 0)
         self.assertIsNone(second["latency"])
         cases["takeover3-light-q0g0"][2]["mode"] = "flip"
         with self.assertRaisesRegex(ValueError, "requires WGC"):

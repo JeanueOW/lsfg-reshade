@@ -256,7 +256,7 @@ def comparisons(cases):
 
 
 def standalone_pairs(cases):
-    """Compare only the same round, load and factor, using the same WGC endpoint."""
+    """Measure changes from standalone LS in matched WGC runs. Negative latency means less delay."""
     for name, standalone in sorted(cases.items()):
         match = re.fullmatch(r"ls([234])-(light|full|cap40|cap90)(?:-(?:wgc|dxgi)[0-2]m[1-9])?", name)
         if not match:
@@ -264,13 +264,13 @@ def standalone_pairs(cases):
         addon = f"takeover{match[1]}-{match[2]}-q0g0"
         paired = cases.get(addon, {})
         for n in sorted(standalone.keys() & paired.keys()):
-            left, right = standalone[n], paired[n]
-            require(left["mode"] == right["mode"] == "WGC", "standalone comparison requires WGC")
+            baseline, sample = standalone[n], paired[n]
+            require(baseline["mode"] == sample["mode"] == "WGC", "standalone comparison requires WGC")
             row = dict(case=name, addon=addon, round=n)
             for key in ("latency", "median", "p95", "present", "base", "output", "gap_p95"):
-                a, b = left[key], right[key]
-                row[key] = a - b if a is not None and b is not None else None
-            row.update(ls_coverage=left["coverage"], addon_coverage=right["coverage"])
+                value, reference = sample[key], baseline[key]
+                row[key] = value - reference if value is not None and reference is not None else None
+            row.update(ls_coverage=baseline["coverage"], addon_coverage=sample["coverage"])
             yield row
 
 
@@ -343,7 +343,7 @@ def main(root, partial=False):
             print(f"{name} omitted, {values.count(None)} of {len(values)} pairs lack samples")
             continue
         minimum = min(min(p["ls_coverage"], p["addon_coverage"]) for p in group)
-        print(f"{name} LS minus takeover 0/0   n={len(values)}   mean {stats.mean(values):+.2f} ms"
+        print(f"{name} Takeover 0/0 latency reduction vs LS   n={len(values)}   mean {stats.mean(values):+.2f} ms"
               f"   range [{min(values):+.2f}, {max(values):+.2f}]   lowest coverage {minimum:.2f}%")
 
 

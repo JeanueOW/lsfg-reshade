@@ -4,7 +4,7 @@
 
 **LSFG for ReShade aims to reduce the latency of Lossless Scaling Frame Generation (LSFG).** It runs frame generation inside the game, using the shaders from your own copy of Lossless Scaling.
 
-At 57 FPS with 2× generation, the add-on reduced mean time from frame start to window composition by **3.72 ms on D3D11** and **3.91 ms on D3D12** in our synthetic test. [See the measurements and their limits](#latency).
+At 57 FPS with 2× generation, our synthetic test showed lower mean latency from frame start to window composition with the add-on (**-3.72 ms on D3D11** and **-3.91 ms on D3D12** relative to standalone LS). [See the measurements and their limits](#latency).
 
 ## How it reduces latency
 
@@ -20,18 +20,18 @@ Interpolation still needs two real frames, and output still has to be paced. The
 
 **Version 0.1.0 and standalone Lossless Scaling 3.3** were tested on one RTX 4080 Laptop GPU at 2560×1600 and 240 Hz. The probe was capped at 57 FPS. Both used LSFG 4, 75% flow scale, sync off, queue target 0 and max frame latency 3. The add-on used Takeover with its default `0/0` queues.
 
-For each real frame, we measured milliseconds from the start of the game frame to the first matching compositor timestamp in Windows Graphics Capture (WGC). WGC observed all 11,592 real frames in this table. The three rounds carry equal weight. Positive differences favor the add-on. We calculated each difference before rounding.
+For each real frame, we measured milliseconds from the start of the game frame to the first matching compositor timestamp in Windows Graphics Capture (WGC). WGC observed all 11,592 real frames in this table. The three rounds carry equal weight. Negative values indicate lower latency with the add-on relative to standalone LS. We calculated each difference before rounding.
 
-| API | Factor | Standalone LS | Add-on | LS − add-on | Paired range |
+| API | Factor | Standalone LS | Add-on | Latency reduction | Three-round range |
 | --- | --- | ---: | ---: | ---: | ---: |
-| D3D11 | ×2 | 30.64 | 26.92 | +3.72 | +3.42 … +4.07 |
-| D3D11 | ×3 | 38.36 | 30.47 | +7.89 | +1.49 … +15.44 |
-| D3D11 | ×4 | 36.26 | 31.30 | +4.95 | +4.92 … +5.00 |
-| D3D12 | ×2 | 30.89 | 26.98 | +3.91 | +3.64 … +4.37 |
-| D3D12 | ×3 | 32.58 | 30.92 | +1.66 | +1.24 … +2.10 |
-| D3D12 | ×4 | 36.99 | 31.66 | +5.33 | +4.84 … +5.79 |
+| D3D11 | ×2 | 30.64 | 26.92 | -3.72 | -4.07 … -3.42 |
+| D3D11 | ×3 | 38.36 | 30.47 | -7.89 | -15.44 … -1.49 |
+| D3D11 | ×4 | 36.26 | 31.30 | -4.95 | -5.00 … -4.92 |
+| D3D12 | ×2 | 30.89 | 26.98 | -3.91 | -4.37 … -3.64 |
+| D3D12 | ×3 | 32.58 | 30.92 | -1.66 | -2.10 … -1.24 |
+| D3D12 | ×4 | 36.99 | 31.66 | -5.33 | -5.79 … -4.84 |
 
-The D3D11 3× result varied the most, from 1.49 to 15.44 ms saved across three rounds. With standalone max frame latency set to 2 and the add-on left at 3, the 57 FPS ×4 mean differences were **+8.96 ms on D3D11** and **+4.80 ms on D3D12**.
+The D3D11 3× result varied the most, ranging from -15.44 to -1.49 ms across three rounds. With standalone max frame latency set to 2 and the add-on left at 3, the 57 FPS ×4 mean latency changes were **-8.96 ms on D3D11** and **-4.80 ms on D3D12**.
 
 This synthetic SDR test excludes mouse hardware, panel scanout and pixel response. WGC missed some real frames under load, so those means describe only the frames it observed. The [full report](docs/benchmarks/README.md) covers 186 runs, including baselines, P95, coverage, 40 and 90 FPS caps and GPU-bound workloads. [Download the per-frame data and analysis script](https://github.com/JeanueOW/lsfg-reshade/releases/download/v0.1.0/lsfg-reshade-0.1.0-latency.zip).
 

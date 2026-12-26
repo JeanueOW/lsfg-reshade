@@ -2,9 +2,9 @@
 
 [简体中文](README.zh-CN.md)
 
-We compared standalone Lossless Scaling 3.3 with the add-on in Takeover mode. **The main test measures time from the start of a probe frame to the compositor timestamp of its first matching real image in Windows Graphics Capture (WGC).** Times are in milliseconds. Positive differences favor the add-on. Mouse hardware, panel scanout and pixel response are outside the measurement.
+We compared standalone Lossless Scaling 3.3 with the add-on in Takeover mode. **The main test measures time from the start of a probe frame to the compositor timestamp of its first matching real image in Windows Graphics Capture (WGC).** Times are in milliseconds. Negative values indicate lower latency with the add-on relative to standalone LS. Mouse hardware, panel scanout and pixel response are outside the measurement.
 
-At 57 FPS ×2 the add-on reduced mean observed latency by 3.72 ms on D3D11 and 3.91 ms on D3D12. Some 3× and 4× settings varied more across runs. Both APIs use the first three completed rounds in forward, reverse and forward order. We excluded the entire unfinished fourth round.
+At 57 FPS ×2, the mean latency changes were **-3.72 ms on D3D11** and **-3.91 ms on D3D12**. Some 3× and 4× settings varied more across runs. Both APIs use the first three completed rounds in forward, reverse and forward order. We excluded the entire unfinished fourth round.
 
 ## Matching max frame latency
 
@@ -13,20 +13,20 @@ The main comparison covers **186 runs** across three rounds each on D3D11 and D3
 - At the **57 FPS cap**, we recognized 21,253 of 21,253 real frames. The add-on had lower mean latency in 18 of 18 pairs with max frame latency 3 on both sides.
 - **40 and 90 FPS are caps.** GPU-bound runs have no cap. The second table for each API gives the measured base rates and the shared baseline for each workload.
 - **Seen %** is the percentage of input frames observed as real images. Both output decisions and WGC sampling affect this number. Means and P95s describe only the observed subset. They cannot establish the delay of missing frames or the actual drop rate.
-- We average the three per-round means and nearest-rank P95s with equal weights. Each difference is standalone LS minus add-on, calculated before rounding. The range shows the smallest and largest paired differences. A range spanning zero indicates a reversal between rounds.
+- We average the three per-round means and nearest-rank P95s with equal weights. We calculate the latency reduction before rounding. The range shows the smallest and largest changes across the three rounds. A range spanning zero indicates a reversal between rounds.
 
 ### D3D11
 
-| Load | LS mean | Add-on mean | LS − add-on | Paired range | P95 LS / add-on | Seen % LS / add-on |
+| Load | LS mean | Add-on mean | Latency reduction | Three-round range | P95 LS / add-on | Seen % LS / add-on |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 40 FPS ×4 | 45.58 | 36.93 | +8.65 | +2.06 … +17.77 | 48.05 / 37.86 | 100.00 / 100.00 |
-| 57 FPS ×2 | 30.64 | 26.92 | +3.72 | +3.42 … +4.07 | 32.50 / 28.90 | 100.00 / 100.00 |
-| 57 FPS ×3 | 38.36 | 30.47 | +7.89 | +1.49 … +15.44 | 40.54 / 32.49 | 100.00 / 100.00 |
-| 57 FPS ×4 | 36.26 | 31.30 | +4.95 | +4.92 … +5.00 | 38.23 / 33.42 | 100.00 / 100.00 |
-| 90 FPS ×2 | 40.37 | 26.49 | +13.89 | +13.28 … +14.34 | 44.49 / 29.78 | 76.04 / 99.40 |
-| GPU bound ×2 | 69.70 | 41.20 | +28.50 | +24.29 … +30.84 | 73.51 / 45.54 | 84.10 / 100.00 |
-| GPU bound ×3 | 73.50 | 46.08 | +27.42 | +26.58 … +28.49 | 82.01 / 50.14 | 50.18 / 100.00 |
-| GPU bound ×4 | 75.18 | 49.49 | +25.69 | +23.61 … +26.88 | 85.38 / 55.72 | 29.39 / 94.57 |
+| 40 FPS ×4 | 45.58 | 36.93 | -8.65 | -17.77 … -2.06 | 48.05 / 37.86 | 100.00 / 100.00 |
+| 57 FPS ×2 | 30.64 | 26.92 | -3.72 | -4.07 … -3.42 | 32.50 / 28.90 | 100.00 / 100.00 |
+| 57 FPS ×3 | 38.36 | 30.47 | -7.89 | -15.44 … -1.49 | 40.54 / 32.49 | 100.00 / 100.00 |
+| 57 FPS ×4 | 36.26 | 31.30 | -4.95 | -5.00 … -4.92 | 38.23 / 33.42 | 100.00 / 100.00 |
+| 90 FPS ×2 | 40.37 | 26.49 | -13.89 | -14.34 … -13.28 | 44.49 / 29.78 | 76.04 / 99.40 |
+| GPU bound ×2 | 69.70 | 41.20 | -28.50 | -30.84 … -24.29 | 73.51 / 45.54 | 84.10 / 100.00 |
+| GPU bound ×3 | 73.50 | 46.08 | -27.42 | -28.49 … -26.58 | 82.01 / 50.14 | 50.18 / 100.00 |
+| GPU bound ×4 | 75.18 | 49.49 | -25.69 | -26.88 … -23.61 | 85.38 / 55.72 | 29.39 / 94.57 |
 
 | Load | Bare ms | Bare FPS | Base FPS LS / add-on | Observed changes/s LS / add-on | Gap P95 ms LS / add-on |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -39,20 +39,20 @@ The main comparison covers **186 runs** across three rounds each on D3D11 and D3
 | GPU bound ×3 | 38.96 | 59.99 | 51.53 / 48.65 | 87.16 / 145.76 | 31.94 / 8.33 |
 | GPU bound ×4 | 38.96 | 59.99 | 50.56 / 47.17 | 69.12 / 170.22 | 52.78 / 11.11 |
 
-[Per run](d3d11-rounds.csv) · [Paired differences](d3d11-ls-pairs.csv) · [Settings and hashes](d3d11-run.json)
+[Per run](d3d11-rounds.csv) · [Paired results](d3d11-ls-pairs.csv) · [Settings and hashes](d3d11-run.json)
 
 ### D3D12
 
-| Load | LS mean | Add-on mean | LS − add-on | Paired range | P95 LS / add-on | Seen % LS / add-on |
+| Load | LS mean | Add-on mean | Latency reduction | Three-round range | P95 LS / add-on | Seen % LS / add-on |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 40 FPS ×4 | 39.38 | 37.89 | +1.50 | +0.48 … +2.16 | 39.62 / 38.72 | 100.00 / 100.00 |
-| 57 FPS ×2 | 30.89 | 26.98 | +3.91 | +3.64 … +4.37 | 32.81 / 29.01 | 100.00 / 100.00 |
-| 57 FPS ×3 | 32.58 | 30.92 | +1.66 | +1.24 … +2.10 | 34.61 / 32.98 | 100.00 / 100.00 |
-| 57 FPS ×4 | 36.99 | 31.66 | +5.33 | +4.84 … +5.79 | 39.05 / 33.82 | 100.00 / 100.00 |
-| 90 FPS ×2 | 55.40 | 26.46 | +28.94 | +28.38 … +29.32 | 58.17 / 30.34 | 80.50 / 100.00 |
-| GPU bound ×2 | 93.11 | 42.46 | +50.65 | +49.92 … +52.00 | 100.07 / 46.54 | 73.79 / 100.00 |
-| GPU bound ×3 | 96.99 | 47.64 | +49.35 | +40.78 … +53.86 | 106.55 / 52.32 | 49.04 / 100.00 |
-| GPU bound ×4 | 89.90 | 50.80 | +39.10 | +37.83 … +39.85 | 93.41 / 57.35 | 44.95 / 96.42 |
+| 40 FPS ×4 | 39.38 | 37.89 | -1.50 | -2.16 … -0.48 | 39.62 / 38.72 | 100.00 / 100.00 |
+| 57 FPS ×2 | 30.89 | 26.98 | -3.91 | -4.37 … -3.64 | 32.81 / 29.01 | 100.00 / 100.00 |
+| 57 FPS ×3 | 32.58 | 30.92 | -1.66 | -2.10 … -1.24 | 34.61 / 32.98 | 100.00 / 100.00 |
+| 57 FPS ×4 | 36.99 | 31.66 | -5.33 | -5.79 … -4.84 | 39.05 / 33.82 | 100.00 / 100.00 |
+| 90 FPS ×2 | 55.40 | 26.46 | -28.94 | -29.32 … -28.38 | 58.17 / 30.34 | 80.50 / 100.00 |
+| GPU bound ×2 | 93.11 | 42.46 | -50.65 | -52.00 … -49.92 | 100.07 / 46.54 | 73.79 / 100.00 |
+| GPU bound ×3 | 96.99 | 47.64 | -49.35 | -53.86 … -40.78 | 106.55 / 52.32 | 49.04 / 100.00 |
+| GPU bound ×4 | 89.90 | 50.80 | -39.10 | -39.85 … -37.83 | 93.41 / 57.35 | 44.95 / 96.42 |
 
 | Load | Bare ms | Bare FPS | Base FPS LS / add-on | Observed changes/s LS / add-on | Gap P95 ms LS / add-on |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -65,13 +65,13 @@ The main comparison covers **186 runs** across three rounds each on D3D11 and D3
 | GPU bound ×3 | 54.57 | 59.97 | 49.33 / 46.73 | 74.76 / 140.23 | 41.67 / 8.33 |
 | GPU bound ×4 | 54.57 | 59.97 | 48.34 / 45.23 | 67.81 / 167.94 | 61.11 / 8.33 |
 
-[Per run](d3d12-rounds.csv) · [Paired differences](d3d12-ls-pairs.csv) · [Settings and hashes](d3d12-run.json)
+[Per run](d3d12-rounds.csv) · [Paired results](d3d12-ls-pairs.csv) · [Settings and hashes](d3d12-run.json)
 
 ## Changing max frame latency in standalone LS
 
 The add-on stays at its default of 3. Standalone LS uses settings 1 and 3, plus 2 at 4×. The table shows mean latency, with standalone coverage in the final column in 1 / 2 / 3 order. A dash here means untested. Each setting shares the same add-on result within a round.
 
-The existing LS profile used 4×, queue target 0, max frame latency 2 and flow scale 75%. With those settings at 57 FPS ×4, LS minus add-on averaged **+8.96 ms on D3D11** (+5.14 … +16.57) and **+4.80 ms on D3D12** (+4.23 … +5.22).
+The existing LS profile used 4×, queue target 0, max frame latency 2 and flow scale 75%. With those settings at 57 FPS ×4, the mean latency changes were **-8.96 ms on D3D11** (-16.57 … -5.14) and **-4.80 ms on D3D12** (-5.22 … -4.23).
 
 | API | Load | LS 1 | LS 2 | LS 3 | Add-on 3 | LS seen % 1 / 2 / 3 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -96,18 +96,18 @@ The existing LS profile used 4×, queue target 0, max frame latency 2 and flow s
 
 The existing installation included an additional `dxgi.dll` from RTX HDR Unlock. The process loaded that module during the 62 preliminary runs, one round per API. This table shows 57 FPS and max frame latency 3 only. The pilot build predates the fix for malformed UTF-8 library paths and has a different binary hash. All measured runs read the same local shader DLL. The pilot is kept separate. Run variability, test order and the environment prevent attributing the difference between the two series to a single module.
 
-| API | Factor | Standalone | Add-on | Difference | Seen % LS / add-on |
+| API | Factor | Standalone | Add-on | Latency reduction | Seen % LS / add-on |
 | --- | --- | ---: | ---: | ---: | ---: |
-| D3D11 | ×2 | 30.70 | 26.69 | +4.01 | 100.00 / 100.00 |
-| D3D11 | ×3 | 37.07 | 30.44 | +6.63 | 100.00 / 100.00 |
-| D3D11 | ×4 | 36.22 | 31.46 | +4.76 | 100.00 / 100.00 |
-| D3D12 | ×2 | 30.68 | 26.98 | +3.69 | 100.00 / 100.00 |
-| D3D12 | ×3 | 45.53 | 30.81 | +14.72 | 100.00 / 100.00 |
-| D3D12 | ×4 | 42.69 | 31.61 | +11.07 | 100.00 / 100.00 |
+| D3D11 | ×2 | 30.70 | 26.69 | -4.01 | 100.00 / 100.00 |
+| D3D11 | ×3 | 37.07 | 30.44 | -6.63 | 100.00 / 100.00 |
+| D3D11 | ×4 | 36.22 | 31.46 | -4.76 | 100.00 / 100.00 |
+| D3D12 | ×2 | 30.68 | 26.98 | -3.69 | 100.00 / 100.00 |
+| D3D12 | ×3 | 45.53 | 30.81 | -14.72 | 100.00 / 100.00 |
+| D3D12 | ×4 | 42.69 | 31.61 | -11.07 | 100.00 / 100.00 |
 
-D3D11 · [Per run](installed-d3d11-rounds.csv) · [Paired differences](installed-d3d11-ls-pairs.csv) · [Settings and hashes](installed-d3d11-run.json)
+D3D11 · [Per run](installed-d3d11-rounds.csv) · [Paired results](installed-d3d11-ls-pairs.csv) · [Settings and hashes](installed-d3d11-run.json)
 
-D3D12 · [Per run](installed-d3d12-rounds.csv) · [Paired differences](installed-d3d12-ls-pairs.csv) · [Settings and hashes](installed-d3d12-run.json)
+D3D12 · [Per run](installed-d3d12-rounds.csv) · [Paired results](installed-d3d12-ls-pairs.csv) · [Settings and hashes](installed-d3d12-run.json)
 
 ## Test system and reproduction
 
@@ -124,4 +124,4 @@ See `tests/apps/README.md` in the source for commands and section 9 of `docs/04-
 python -I -B latency_summary.py d3d11 d3d12 installed-d3d11 installed-d3d12
 ```
 
-Latency archive SHA-256 is `b6ee34fef21350bc7663487284434d5de5cca263293894baa3938100cb789502`.
+Latency archive SHA-256 is `77876f00fc9d0e1e09dbabdc1e57546c236a75aeae71d2a6c2b4e79c2fcf7920`.

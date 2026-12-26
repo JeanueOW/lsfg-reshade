@@ -132,6 +132,6 @@ foreach ($api in 'd3d11','d3d12') {
 
 想先跑一次短对照，可用 `-Cases 'bare-light','ls2-light-wgc0m3','takeover2-light-q0g0'` 代替 `-CompareLS`，只跑一轮并指定新目录。`-Rounds` 表示追加的轮数。同一组建议偶数轮，奇数轮正序、偶数轮逆序。使用 `--partial` 检查进度。正式汇总会检查整组是否齐全。
 
-每组有独立的 `run.json` 和 `rounds.csv`。`ls-pairs.csv` 按轮次、倍率和负载配对，差值为原版 LS 减插件。`pairs.csv` 仅用于有 `1/1` 与 `0/0` 的队列实验。解读方法见[测试说明](../../docs/04-testing.md#9-延迟测量)。
+每组有独立的 `run.json` 和 `rounds.csv`。`ls-pairs.csv` 按轮次、倍率和负载配对，以独立运行的 LS 为基准。`latency` 为负值表示插件延迟更低，最后两列分别为双方的覆盖率。`pairs.csv` 仅用于有 `1/1` 与 `0/0` 的队列实验。解读方法见[测试说明](../../docs/04-testing.md#9-延迟测量)。
 
 本次发布保留每种 API 最先完成的 3 轮，顺序为正、反、正。主测使用系统 DXGI。若 LS 安装目录含有额外的 dxgi.dll，工具会把哈希写入 external_dxgi，建议单独保存该组结果。
