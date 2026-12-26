@@ -18,6 +18,8 @@
 
 ## 延迟
 
+![原版 Lossless Scaling 与 ReShade 插件的 LSFG 延迟对比，涵盖 57 FPS 限帧和 GPU 满载下 D3D11、D3D12 的 2 倍、3 倍和 4 倍帧生成。](docs/benchmarks/lsfg-latency-zh-CN.png)
+
 **0.1.0 与独立运行的 Lossless Scaling 3.3** 在同一台 RTX 4080 Laptop 上对照。分辨率为 2560×1600，刷新率为 240 Hz。双方都用 LSFG 4、75% 光流比例、关闭同步、队列目标 0、最大帧延迟 3。插件采用默认的 `0/0` 队列并接管游戏窗口。
 
 两组测试都从游戏开始一帧计时，到 Windows Graphics Capture（WGC）首次识别该真实帧的窗口合成时间为止，单位为毫秒。每项 3 轮，按轮等权，先作差再舍入。以独立运行的 LS 为基准，负值表示插件延迟更低。

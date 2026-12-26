@@ -111,7 +111,7 @@ $report = Join-Path $root 'docs/benchmarks'
 $archive = [IO.Compression.ZipFile]::Open($zip, [IO.Compression.ZipArchiveMode]::Update)
 try {
     foreach ($item in Get-ChildItem -LiteralPath $report -File | Sort-Object Name) {
-        if ($item.Name -notmatch '^(README(\.zh-CN)?\.md|[a-z0-9-]+-(rounds|pairs)\.csv|[a-z0-9-]+-run\.json)$') { continue }
+        if ($item.Name -notmatch '^(README(\.zh-CN)?\.md|lsfg-latency-(en|zh-CN)\.png|[a-z0-9-]+-(rounds|pairs)\.csv|[a-z0-9-]+-run\.json)$') { continue }
         $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $item.FullName, "docs/benchmarks/$($item.Name)")
     }
 } finally {

@@ -6,6 +6,8 @@ We compared standalone Lossless Scaling 3.3 with the add-on in Takeover mode. **
 
 At 57 FPS ×2, the mean latency changes were **-3.72 ms on D3D11** and **-3.91 ms on D3D12**. Some 3× and 4× settings varied more across runs. Both APIs use the first three completed rounds in forward, reverse and forward order. We excluded the entire unfinished fourth round.
 
+![LSFG latency with standalone Lossless Scaling and the ReShade add-on at 57 FPS and under full GPU load, for D3D11 and D3D12 at 2×, 3× and 4×.](lsfg-latency-en.png)
+
 ## Matching max frame latency
 
 The main comparison covers **186 runs** across three rounds each on D3D11 and D3D12. Each round has 31 runs including four baselines, eight with the add-on and nineteen with standalone LS. We matched runs by API, round, multiplier and load. LS settings within a condition share one add-on run, yielding 114 pairs. The tables below use max frame latency 3 for both. We used the add-on's default **Queue target 0 and GPU queue 0**. Standalone LS used WGC and queue target 0.

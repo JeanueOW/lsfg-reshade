@@ -18,6 +18,8 @@ Interpolation still needs two real frames, and output still has to be paced. The
 
 ## Latency
 
+![LSFG latency with standalone Lossless Scaling and the ReShade add-on at 57 FPS and under full GPU load, for D3D11 and D3D12 at 2×, 3× and 4×.](docs/benchmarks/lsfg-latency-en.png)
+
 **Version 0.1.0 and standalone Lossless Scaling 3.3** were tested on one RTX 4080 Laptop GPU at 2560×1600 and 240 Hz. Both used LSFG 4, 75% flow scale, sync off, queue target 0 and max frame latency 3. The add-on used Takeover with its default `0/0` queues.
 
 For each real frame, we measured milliseconds from the start of the game frame to the first matching compositor timestamp in Windows Graphics Capture (WGC). The three rounds carry equal weight. Negative values indicate lower latency with the add-on relative to standalone LS. We calculated each difference before rounding.
