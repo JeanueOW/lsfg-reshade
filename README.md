@@ -54,7 +54,7 @@ We removed the frame cap, doubled the GPU workload per frame and increased simul
 
 **The means cover only real frames WGC identified.** For example, at D3D11 ×4, WGC identified 29.39% of real frames with standalone LS and 94.57% with the add-on. These percentages cannot tell us the latency of unseen frames or the actual drop rate.
 
-Both synthetic SDR tests exclude mouse hardware, panel scanout and pixel response. The [full report](docs/benchmarks/README.md) covers 186 runs, including baselines, P95, coverage, 40 and 90 FPS caps and GPU-bound workloads. [Download the per-frame data and analysis script](https://github.com/JeanueOW/lsfg-reshade/releases/download/v0.1.0/lsfg-reshade-0.1.0-latency.zip).
+Both synthetic SDR tests exclude mouse hardware, panel scanout and pixel response. The [full report](docs/benchmarks/README.md) covers 186 runs, including baselines, P95, coverage, 40 and 90 FPS caps and GPU-bound workloads. [Download the per-frame data and analysis script](https://raw.githubusercontent.com/JeanueOW/lsfg-reshade/main/docs/benchmarks/lsfg-reshade-0.1.0-latency.zip).
 
 ## Features
 

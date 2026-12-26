@@ -92,30 +92,12 @@ $noticePath = Join-Path $dist 'THIRD_PARTY_NOTICES.txt'
 $text = ($notices -join ("`n`n" + '-' * 78 + "`n`n")) -replace "`r?`n", "`r`n"
 [IO.File]::WriteAllText($noticePath, $text + "`r`n", [Text.UTF8Encoding]::new($false))
 $files = @($x64, $x86, $noticePath)
-foreach ($name in 'README.md', 'README.zh-CN.md', 'LICENSE') {
-    $path = Join-Path $root $name
-    if (Test-Path -LiteralPath $path -PathType Leaf) {
-        $files += $path
-    } elseif ($name -ne 'LICENSE') {
-        Write-Warning "Missing $name, skipping"
-    }
-}
+$license = Join-Path $root 'LICENSE'
+if (Test-Path -LiteralPath $license -PathType Leaf) { $files += $license }
 foreach ($path in $files) {
     if ((Split-Path $path -Leaf) -like 'Lossless*.dll') { throw 'Cannot distribute Lossless DLLs' }
 }
 $zip = Join-Path $dist "lsfg-reshade-$version.zip"
 Compress-Archive -LiteralPath $files -DestinationPath $zip -Force
-# Keep the relative benchmark links in both READMEs usable offline. The raw
-# measurements are a separate download. Never package a sandbox directory.
-$report = Join-Path $root 'docs/benchmarks'
-$archive = [IO.Compression.ZipFile]::Open($zip, [IO.Compression.ZipArchiveMode]::Update)
-try {
-    foreach ($item in Get-ChildItem -LiteralPath $report -File | Sort-Object Name) {
-        if ($item.Name -notmatch '^(README(\.zh-CN)?\.md|lsfg-latency-(en|zh-CN)\.png|[a-z0-9-]+-(rounds|pairs)\.csv|[a-z0-9-]+-run\.json)$') { continue }
-        $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $item.FullName, "docs/benchmarks/$($item.Name)")
-    }
-} finally {
-    $archive.Dispose()
-}
 Write-Output $zip
 Write-Output "SHA-256 $((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash)"

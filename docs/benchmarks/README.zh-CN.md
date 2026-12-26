@@ -120,7 +120,7 @@ D3D12 · [逐轮数据](installed-d3d12-rounds.csv) · [逐轮对照](installed-
 - 每次预热 5.3 秒，采样 6 秒，去掉首尾各 10 个输入帧。奇数轮正序，偶数轮倒序。每轮交替测 D3D11 和 D3D12。探针以 QPC 记录模拟 CPU 工作前的起点，WGC 只读取探针或原版的输出窗口，取 [SystemRelativeTime](https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.direct3d11captureframe.systemrelativetime) 作为终点。识别需要条码有效，且移动竖条的相位与帧号相差小于 0.02 帧，每个编号只取首次匹配。
 - 主测共识别 51,942 / 58,484 张真实帧。分别将相位容差改为 0.01 和 0.04 帧后，全部 186 次测量中识别出的真实帧及其首次时间戳均未改变。 采样本身也占用 GPU。不同画面频率按竖条相位变化计数，WGC 可漏采，亦可给不同画面相同的时间戳。输出间隔及其 P95 不能等同于面板上的实际帧间隔。
 
-复测命令见源码中的 `tests/apps/README.md`，详细定义见 `docs/04-testing.md` 第 9 节。逐帧包 `lsfg-reshade-0.1.0-latency.zip` 只保留分析所需的数值和配置，不含画面、个人设置或 DLL。解压后用 Python 3.9 以上版本执行以下命令即可离线复算。
+复测命令见源码中的 `tests/apps/README.md`，详细定义见 `docs/04-testing.md` 第 9 节。逐帧包 [`lsfg-reshade-0.1.0-latency.zip`](https://raw.githubusercontent.com/JeanueOW/lsfg-reshade/main/docs/benchmarks/lsfg-reshade-0.1.0-latency.zip) 只保留分析所需的数值和配置，不含画面、个人设置或 DLL。解压后用 Python 3.9 以上版本执行以下命令即可离线复算。
 
 ```sh
 python -I -B latency_summary.py d3d11 d3d12 installed-d3d11 installed-d3d12

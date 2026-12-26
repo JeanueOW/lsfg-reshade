@@ -54,7 +54,7 @@ D3D11 的 3 倍结果波动最大，三轮的延迟变化范围为 -15.44 至 -1
 
 **满载时只统计识别到的真实帧。** 例如 D3D11 ×4 下，WGC 识别到原版 29.39%、插件 94.57% 的真实帧。未识别帧的延迟未知，不能用识别率直接推算丢帧率。
 
-两组测试均使用 SDR 合成负载，未包含鼠标硬件、面板扫描与像素响应。[完整报告](docs/benchmarks/README.zh-CN.md)包含 186 次主测，列出了裸跑基线、P95、覆盖率、40 和 90 FPS 上限及满载结果。[下载逐帧数据和复算脚本](https://github.com/JeanueOW/lsfg-reshade/releases/download/v0.1.0/lsfg-reshade-0.1.0-latency.zip)。
+两组测试均使用 SDR 合成负载，未包含鼠标硬件、面板扫描与像素响应。[完整报告](docs/benchmarks/README.zh-CN.md)包含 186 次主测，列出了裸跑基线、P95、覆盖率、40 和 90 FPS 上限及满载结果。[下载逐帧数据和复算脚本](https://raw.githubusercontent.com/JeanueOW/lsfg-reshade/main/docs/benchmarks/lsfg-reshade-0.1.0-latency.zip)。
 
 ## 功能
 
