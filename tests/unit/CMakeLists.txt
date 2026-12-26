@@ -1,0 +1,21 @@
+set(fixture "${CMAKE_CURRENT_BINARY_DIR}/mismatch.h")
+add_custom_command(OUTPUT "${fixture}" COMMAND "${FXC}" /nologo /WX /T cs_5_0 /E main /Vn mismatch
+    /Fh "${fixture}" "${CMAKE_CURRENT_SOURCE_DIR}/mismatch.hlsl"
+    DEPENDS mismatch.hlsl VERBATIM)
+add_executable(core_tests main.cpp "${fixture}")
+target_include_directories(core_tests PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+target_link_libraries(core_tests PRIVATE lsfg_core)
+add_test(NAME core_tests COMMAND core_tests --logic)
+add_test(NAME pq_roundtrip COMMAND core_tests --pq)
+add_executable(core_lifetime lifetime.cpp)
+target_link_libraries(core_lifetime PRIVATE lsfg_core user32)
+add_test(NAME core_lifetime COMMAND core_lifetime WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}")
+set_tests_properties(core_lifetime PROPERTIES SKIP_RETURN_CODE 77)
+add_executable(present_tests present.cpp ../../src/addon/config.cpp ../../src/addon/language.cpp ../../src/addon/steam.cpp)
+target_link_libraries(present_tests PRIVATE lsfg_core advapi32)
+add_test(NAME present_tests COMMAND present_tests)
+add_executable(session_tests session.cpp ../../src/addon/config.cpp ../../src/hook/common.cpp
+    ../../src/present/session.cpp ../../src/present/engine.cpp ../../src/present/output.cpp)
+target_link_libraries(session_tests PRIVATE lsfg_core minhook user32 avrt dwmapi)
+add_test(NAME session_tests COMMAND session_tests WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}")
+set_tests_properties(session_tests PROPERTIES SKIP_RETURN_CODE 77)

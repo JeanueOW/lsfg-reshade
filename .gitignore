@@ -1,0 +1,22 @@
+# Reverse-engineering material and third-party binaries: never commit or publish
+/re/
+/docs/05-milestones.md
+/docs/06-agent-guide.md
+*.dxbc
+Lossless*.dll
+
+# Build and test output
+/build/
+/.deps/
+/sandbox/
+/out/
+*.obj
+*.pdb
+*.ilk
+*.user
+.vs/
+.cache/
+__pycache__/
+*.pyc
+compile_commands.json
+/dist/

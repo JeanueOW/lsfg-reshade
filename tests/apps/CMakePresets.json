@@ -1,0 +1,59 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "x64-release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/../../build/apps-${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "APPS_ARCH": "x64"
+      }
+    },
+    {
+      "name": "x64-debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/../../build/apps-${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "APPS_ARCH": "x64"
+      }
+    },
+    {
+      "name": "x86-release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/../../build/apps-${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "APPS_ARCH": "x86"
+      }
+    },
+    {
+      "name": "x86-debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/../../build/apps-${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "APPS_ARCH": "x86"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "x64-release",
+      "configurePreset": "x64-release"
+    },
+    {
+      "name": "x64-debug",
+      "configurePreset": "x64-debug"
+    },
+    {
+      "name": "x86-release",
+      "configurePreset": "x86-release"
+    },
+    {
+      "name": "x86-debug",
+      "configurePreset": "x86-debug"
+    }
+  ]
+}
