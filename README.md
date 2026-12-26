@@ -18,9 +18,13 @@ Interpolation still needs two real frames, and output still has to be paced. The
 
 ## Latency
 
-**Version 0.1.0 and standalone Lossless Scaling 3.3** were tested on one RTX 4080 Laptop GPU at 2560×1600 and 240 Hz. The probe was capped at 57 FPS. Both used LSFG 4, 75% flow scale, sync off, queue target 0 and max frame latency 3. The add-on used Takeover with its default `0/0` queues.
+**Version 0.1.0 and standalone Lossless Scaling 3.3** were tested on one RTX 4080 Laptop GPU at 2560×1600 and 240 Hz. Both used LSFG 4, 75% flow scale, sync off, queue target 0 and max frame latency 3. The add-on used Takeover with its default `0/0` queues.
 
-For each real frame, we measured milliseconds from the start of the game frame to the first matching compositor timestamp in Windows Graphics Capture (WGC). WGC observed all 11,592 real frames in this table. The three rounds carry equal weight. Negative values indicate lower latency with the add-on relative to standalone LS. We calculated each difference before rounding.
+For each real frame, we measured milliseconds from the start of the game frame to the first matching compositor timestamp in Windows Graphics Capture (WGC). The three rounds carry equal weight. Negative values indicate lower latency with the add-on relative to standalone LS. We calculated each difference before rounding.
+
+### 57 FPS cap
+
+WGC observed all 11,592 real frames in this group.
 
 | API | Factor | Standalone LS | Add-on | Latency reduction | Three-round range |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -33,7 +37,22 @@ For each real frame, we measured milliseconds from the start of the game frame t
 
 The D3D11 3× result varied the most, ranging from -15.44 to -1.49 ms across three rounds. With standalone max frame latency set to 2 and the add-on left at 3, the 57 FPS ×4 mean latency changes were **-8.96 ms on D3D11** and **-4.80 ms on D3D12**.
 
-This synthetic SDR test excludes mouse hardware, panel scanout and pixel response. WGC missed some real frames under load, so those means describe only the frames it observed. The [full report](docs/benchmarks/README.md) covers 186 runs, including baselines, P95, coverage, 40 and 90 FPS caps and GPU-bound workloads. [Download the per-frame data and analysis script](https://github.com/JeanueOW/lsfg-reshade/releases/download/v0.1.0/lsfg-reshade-0.1.0-latency.zip).
+### GPU-bound workload (uncapped)
+
+We removed the frame cap, doubled the GPU workload per frame and increased simulated CPU work from about 3 to 6 ms. Across these six settings, base frame rates were 1.72 to 3.39 FPS lower with the add-on than with standalone LS.
+
+| API | Factor | Standalone LS | Add-on | Latency reduction | Three-round range | Real frames seen % (LS / add-on) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| D3D11 | ×2 | 69.70 | 41.20 | -28.50 | -30.84 … -24.29 | 84.10 / 100.00 |
+| D3D11 | ×3 | 73.50 | 46.08 | -27.42 | -28.49 … -26.58 | 50.18 / 100.00 |
+| D3D11 | ×4 | 75.18 | 49.49 | -25.69 | -26.88 … -23.61 | 29.39 / 94.57 |
+| D3D12 | ×2 | 93.11 | 42.46 | -50.65 | -52.00 … -49.92 | 73.79 / 100.00 |
+| D3D12 | ×3 | 96.99 | 47.64 | -49.35 | -53.86 … -40.78 | 49.04 / 100.00 |
+| D3D12 | ×4 | 89.90 | 50.80 | -39.10 | -39.85 … -37.83 | 44.95 / 96.42 |
+
+**The means cover only real frames WGC identified.** For example, at D3D11 ×4, WGC identified 29.39% of real frames with standalone LS and 94.57% with the add-on. These percentages cannot tell us the latency of unseen frames or the actual drop rate.
+
+Both synthetic SDR tests exclude mouse hardware, panel scanout and pixel response. The [full report](docs/benchmarks/README.md) covers 186 runs, including baselines, P95, coverage, 40 and 90 FPS caps and GPU-bound workloads. [Download the per-frame data and analysis script](https://github.com/JeanueOW/lsfg-reshade/releases/download/v0.1.0/lsfg-reshade-0.1.0-latency.zip).
 
 ## Features
 
